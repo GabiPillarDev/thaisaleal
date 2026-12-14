@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comunidade Leal · 23 a 29 de novembro</title>
+<title>Comunidade Leal · 7 a 13 de dezembro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
@@ -148,6 +148,13 @@ footer{color:var(--muted);font-size:12px;margin-top:32px}
 .ad .m b{color:var(--text)}
 .cri .th{width:56px;height:70px;object-fit:cover;border-radius:8px;flex:none;display:block;background:var(--track)}
 .cri .th-vazio{display:block}
+.fmt{display:flex;flex-direction:column;gap:12px}
+.fr{display:grid;grid-template-columns:150px 1fr 220px;gap:12px;align-items:center;font-size:13px}
+@media (max-width:640px){.fr{grid-template-columns:110px 1fr}.fr .r{grid-column:2}}
+.fr .t{height:16px;background:var(--track);border-radius:0 4px 4px 0}
+.fr .t div{height:100%;border-radius:0 4px 4px 0}
+.fr .r{color:var(--text-2);font-variant-numeric:tabular-nums}
+.fr .r b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -158,14 +165,14 @@ footer{color:var(--muted);font-size:12px;margin-top:32px}
     <span class="logo-text">Comunidade Leal</span>
     <div>
       <h1>Relatório de Tráfego</h1>
-      <p>Meta Ads e Hotmart · 23 a 29 de novembro de 2026</p>
+      <p>Meta Ads e Hotmart · 7 a 13 de dezembro de 2026</p>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <div class="aviso"><b>Semana focada no e-book de marmitas e no Start 25.</b> As duas campanhas ativas foram as de vendas desses produtos.</div>
+  <div class="aviso"><b>Semana focada no e-book de marmitas.</b> 82% da verba foi para a campanha do e-book. A Comunidade Leal e o Start 25 rodaram com verba mínima.</div>
 
   <section class="kpis" id="kpis"></section>
 
@@ -176,49 +183,37 @@ footer{color:var(--muted);font-size:12px;margin-top:32px}
     <div class="split-legend" id="split-legend"></div>
   </div>
 
-  <h2>Vendas por produto</h2>
-  <p class="sub">Vendas aprovadas na Hotmart de 23 a 29 de novembro, com a receita líquida de cada produto.</p>
+  <h2>Vendas por produto e origem</h2>
+  <p class="sub">Vendas aprovadas na Hotmart de 7 a 13 de dezembro. A origem vem da UTM registrada em cada venda.</p>
   <div class="card tbl-wrap"><table id="tbl-vendas"></table></div>
 
-  <h2>Funis da semana</h2>
-  <p class="sub">Da pessoa alcançada até a venda. Entre as etapas aparecem a taxa de passagem e o custo de cada resultado.</p>
-  <div class="duo" id="funis"></div>
-
-  <h2>Semana anterior x esta semana</h2>
-  <p class="sub">Comparação com o período de 6 a 16 de novembro.</p>
+  <h2>Funil do e-book de marmitas</h2>
+  <p class="sub">Da pessoa alcançada até a venda. As vendas do funil são só as que chegaram com UTM de tráfego.</p>
   <div class="duo">
+    <div id="funil-ebook"></div>
     <div class="card">
-      <h3 style="margin:0 0 12px;font-size:16px">E-book de marmitas</h3>
-      <div class="legend"><span><i style="background:var(--c-prev)"></i>6 a 16/nov</span><span><i style="background:var(--c-seg)"></i>23 a 29/nov</span></div>
+      <h3 style="margin:0 0 4px;font-size:16px">Semana anterior x esta semana</h3>
+      <p class="sub">Só vendas com UTM de tráfego.</p>
+      <div class="legend"><span><i style="background:var(--c-prev)"></i>30/nov a 6/dez</span><span><i style="background:var(--c-seg)"></i>7 a 13/dez</span></div>
       <div class="cmp" id="cmp-ebook"></div>
-    </div>
-    <div class="card">
-      <h3 style="margin:0 0 12px;font-size:16px">Start 25</h3>
-      <div class="legend"><span><i style="background:var(--c-prev)"></i>6 a 16/nov</span><span><i style="background:var(--c-start)"></i>23 a 29/nov</span></div>
-      <div class="cmp" id="cmp-start"></div>
     </div>
   </div>
 
-  <h2>Melhores criativos</h2>
-  <p class="sub">Anúncios da semana em destaque em cada campanha, com a prévia de cada um.</p>
-  <div class="duo" id="tops"></div>
+  <h2>Melhores criativos do e-book</h2>
+  <p class="sub">Anúncios com compras registradas no gerenciador na semana.</p>
+  <div class="card"><ol class="cri" id="tops" style="--c:var(--c-seg)"></ol></div>
 
   <h2>Leitura da semana</h2>
   <div class="insights">
     <div class="ins good">
       <div class="k">✓ E-book de marmitas</div>
-      <h4>9 vendas a R$ 14,85 cada</h4>
-      <p>O triplo de vendas da semana anterior, com um custo por venda 57% menor. A receita do e-book foi 1,78 vez o investimento da campanha.</p>
+      <h4>12 vendas pelo tráfego a R$ 11,16 cada</h4>
+      <p>Quase o dobro das vendas pelo tráfego da semana anterior, com o custo por venda caindo pela metade. A receita dessas vendas foi 2,4 vezes o investimento. Outras 4 vendas vieram do site.</p>
     </div>
-    <div class="ins good">
-      <div class="k">✓ Start 25</div>
-      <h4>2 vendas a R$ 35,05 cada</h4>
-      <p>A receita líquida foi de R$ 181,02, cerca de 2,6 vezes o investimento. O custo por venda caiu em relação aos R$ 50,42 da semana anterior.</p>
-    </div>
-    <div class="ins good">
-      <div class="k">✓ Ofertas complementares</div>
-      <h4>Uma compra levou 4 produtos juntos</h4>
-      <p>No dia 27, uma mesma compra incluiu o e-book de marmitas, o e-book de doces, os cafés da manhã e o Start 25. Sinal de que oferecer produtos juntos funciona.</p>
+    <div class="ins">
+      <div class="k">Comunidade Leal e Start 25</div>
+      <h4>1 venda de cada, sem origem registrada</h4>
+      <p>As duas campanhas rodaram com pouca verba (R$ 21,00 e R$ 9,12). As vendas da semana chegaram sem UTM, então não dá para confirmar se vieram do tráfego.</p>
     </div>
   </div>
 
@@ -226,65 +221,46 @@ footer{color:var(--muted);font-size:12px;margin-top:32px}
   <div class="insights">
     <div class="ins">
       <div class="k">Criativo</div>
-      <h4>Um vídeo concentra as vendas do e-book</h4>
-      <p>O vídeo "04 Nov" fez 6 das 8 compras registradas no gerenciador. Vale produzir variações dele antes que ele canse.</p>
+      <h4>"04 Nov" segue carregando a campanha</h4>
+      <p>O vídeo recebeu 77% da verba do e-book e fez 11 das 14 compras do gerenciador. O "01 Nov" teve 2 compras com só R$ 8,37 e merece mais verba para ser testado.</p>
     </div>
     <div class="ins">
       <div class="k">Rastreamento</div>
-      <h4>Checkouts ainda disparando a mais</h4>
-      <p>A campanha do e-book marcou 142 checkouts para 101 visitas à página. As vendas do relatório seguem a Hotmart, que é a fonte confiável.</p>
+      <h4>Botões das páginas sem UTM</h4>
+      <p>As vendas do Start 25 e da Comunidade Leal continuam chegando sem origem. Vale colocar o parâmetro nos botões de compra das páginas.</p>
     </div>
   </div>
 
-  <footer>Fonte: Gerenciador de Anúncios Meta e histórico de vendas da Hotmart, de 23 a 29 de novembro. As vendas dos funis são as aprovadas na Hotmart. No e-book de marmitas, 7 das 9 vendas vieram marcadas como origem tráfego. O investimento de novembro vai até 29/11.</footer>
+  <footer>Fonte: Gerenciador de Anúncios Meta e Hotmart, de 7 a 13 de dezembro. Origem das vendas pelo campo Origem de Checkout da Hotmart. O gerenciador marcou 1 compra na campanha da Comunidade Leal com valor de R$ 26,39, o preço do e-book. Investimento de dezembro até 13/12.</footer>
 </main>
 
 <div id="tip"></div>
 
 <script>
-/* ===== Dados de 23 a 29 de novembro de 2026 ===== */
-const RESUMO = { investimento:203.78, mes:1355.94 };
+/* ===== Dados de 7 a 13 de dezembro de 2026 ===== */
+const RESUMO = { investimento:164.02, dez:579.88 };
 
 const GRUPOS = [
-  {nome:"E-book de marmitas", valor:133.69, cor:"var(--c-seg)", info:"9 vendas"},
-  {nome:"Start 25", valor:70.09, cor:"var(--c-start)", info:"2 vendas"}
+  {nome:"E-book de marmitas", valor:133.90, cor:"var(--c-seg)", info:"12 vendas pelo tráfego"},
+  {nome:"Comunidade Leal", valor:21.00, cor:"var(--c-cl)", info:"Verba mínima"},
+  {nome:"Start 25", valor:9.12, cor:"var(--c-start)", info:"Verba mínima"}
 ];
 
 const VENDAS = [
-  {produto:"40 cardápios de marmitas saudáveis", vendas:9, receita:237.51, anuncio:"Sim"},
-  {produto:"Programa Start 25", vendas:2, receita:181.02, anuncio:"Sim"},
-  {produto:"25 receitas doces saudáveis", vendas:1, receita:17.23, anuncio:"Não"},
-  {produto:"Cafés da manhã e lanches", vendas:1, receita:17.23, anuncio:"Não"},
-  {produto:"Palestre-se Elite 2027", vendas:1, receita:35.89, anuncio:"Não"}
+  {produto:"40 cardápios de marmitas saudáveis", vendas:16, receita:422.24, origem:"12 tráfego · 4 site"},
+  {produto:"Programa Start 25", vendas:1, receita:90.51, origem:"Sem UTM"},
+  {produto:"Comunidade Leal", vendas:1, receita:36.94, origem:"Sem UTM"}
 ];
 
-const FUNIS = [
-  { nome:"E-book de marmitas", tag:"Produto", cor:"var(--c-seg)", desc:"40 cardápios de marmitas saudáveis. Público que interagiu com o perfil nos últimos 180 dias.",
-    investimento:133.69, final:"Vendas", sing:"venda",
-    funil:{ alcance:4191, cliques:139, pagina:101, final:9 },
-    nums:f=>[["Investimento",brl(133.69)],["Vendas na Hotmart",f.final],["Custo por venda",brl(133.69/f.final)],["Receita líquida",brl(237.51)],["Visitas à página",f.pagina],["Retorno (Hotmart)",dec(237.51/133.69,2)+"x"]] },
-  { nome:"Start 25", tag:"Produto", cor:"var(--c-start)", desc:"Campanha Teste, com a página antiga.",
-    investimento:70.09, final:"Vendas", sing:"venda",
-    funil:{ alcance:1277, cliques:55, pagina:39, final:2 },
-    nums:f=>[["Investimento",brl(70.09)],["Vendas na Hotmart",f.final],["Custo por venda",brl(70.09/f.final)],["Receita líquida",brl(181.02)],["Visitas à página",f.pagina],["Retorno (Hotmart)",dec(181.02/70.09,2)+"x"]] }
-];
+const EBOOK = { nome:"E-book de marmitas", tag:"Produto", cor:"var(--c-seg)", desc:"Público que interagiu com o perfil nos últimos 180 dias.",
+  investimento:133.90, funil:{ alcance:7111, cliques:145, pagina:116, final:12 } };
 
-const COMP = {
-  ebook:{ anterior:{ investimento:103.34, vendas:3 }, atual:{ investimento:133.69, vendas:9 } },
-  start:{ anterior:{ investimento:100.84, vendas:2 }, atual:{ investimento:70.09, vendas:2 } }
-};
+const COMP = { anterior:{ investimento:151.20, vendas:7 }, atual:{ investimento:133.90, vendas:12 } };
 
 const TOPS = [
-  { titulo:"E-book de marmitas", sub:"Por compras no gerenciador", cor:"var(--c-seg)", itens:[
-    {n:"04 Nov", img:"https://www.facebook.com/ads/image/?d=AQLYv8PvX2fOhJ5mumxjdZVjhoK2t4jBK2_edO5ip-Splikev9hShRQBf8hW3pDuS_umzY8IniPMbhIdqByWh05Q1GGo5QsCa7RTSA9uroSz9XkRWKimjOw_TkkOzcMmSf1IZLM1shXV-iimiTxrVSgN", f:"Vídeo", det:"6 compras · 60 visitas · R$ 60,87"},
-    {n:"03 Nov", img:"https://www.facebook.com/ads/image/?d=AQLoQ16MP6_Kk0PTO12c95GQo6JwieSzVsDkHqVG-4Q6FgvRYMEWpVbu22jScQH6zcEp80SVmB_3QXQx6HlQyhvy_4olWd3XGxcvnSQw8HnNU1ExuGBF0xf387_h_h9ANENwxN68lqvb8yXXanRPPgSz", f:"Vídeo", det:"1 compra · 21 visitas · R$ 26,31"},
-    {n:"Criativo 2", img:"https://scontent-ord5-1.xx.fbcdn.net/v/t45.1600-4/895905509_28272242675784598_3698323141322340325_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=ff4730&_nc_ohc=cPFW6MbGoosQ7kNvwEL49k1&_nc_oc=Adpt6PaYRWylmeRGZw5ddE3Z2ofrrftUd-t1r04f9HEjXcpLtx-Y3rOAtOvi7jWuqLk&_nc_zt=1&_nc_ht=scontent-ord5-1.xx&edm=AEZPnVgEAAAA&_nc_gid=mmnIMP1Z0vXCw_2qBsZKWg&_nc_tpa=Q5bMBQImrei98uzzABw7S1pcnsLsX0b-Po6r5hsbP3XsEiZ0nRfrwQMrXJSJ3bt4gaPC6b1sY8FzJhkKAg&oh=00_AQUJFtgUo_uHMpq1gRW8sds-sCIa4GanPoFH9p91WTt6fQ&oe=6B1360D1", f:"Imagem", det:"1 compra · 7 visitas · R$ 15,39"}
-  ]},
-  { titulo:"Start 25", sub:"Por visitas à página", cor:"var(--c-start)", itens:[
-    {n:"E se você tivesse acompanhamento", img:"https://www.facebook.com/ads/image/?d=AQKAtEP3bJBSjrVY9glkNSEfozJcx4zOnQp-G4u5QW2BBeFEQ90DJZ9L031T_m6d88IMvtl5OIcDIdIT0jfbyf2cnxZRcKyMIk7i7rCshoFDfmj6J0bOFevfuOyFryI1IBLGCKdDRRvGTJQTZjohY3eM", f:"Vídeo", det:"10 visitas · R$ 15,14"},
-    {n:"Start livro", img:"https://www.facebook.com/ads/image/?d=AQILC_SWHRMb42AzWwJwWMonDWH6v6z1n5-aPvZ5slZpLfO_2elwywX9knmCVOtlGUc1j60EcWdf2G8K5TGKXZHozhRp-i7zD0wjSEVzBg7XbJxfd8kf6w5p6rgNWflFwDKdV5eC1SKzQnQNnqKH-lDt", f:"Vídeo", det:"10 visitas · R$ 11,28"},
-    {n:"Indica termogênicos?", img:"https://www.facebook.com/ads/image/?d=AQKkfwEpXVtRCN4PZKcUExoY9C4tipD3CEEuns7e_PqsSi9mdnN4ogp9isxSigPAQnDuPvofOGlC4nRqQqu8uCqxEBwUhlUmT3_LH41Btgt-L9Ea14pkwDk-bS47faque-mEdjbnKnPY3GL_GRL0Xfkr", f:"Vídeo", det:"7 visitas · R$ 7,96"}
-  ]}
+  {n:"04 Nov", img:"https://www.facebook.com/ads/image/?d=AQLYv8PvX2fOhJ5mumxjdZVjhoK2t4jBK2_edO5ip-Splikev9hShRQBf8hW3pDuS_umzY8IniPMbhIdqByWh05Q1GGo5QsCa7RTSA9uroSz9XkRWKimjOw_TkkOzcMmSf1IZLM1shXV-iimiTxrVSgN", f:"Vídeo", det:"11 compras · 92 visitas · R$ 103,07"},
+  {n:"01 Nov", img:"https://www.facebook.com/ads/image/?d=AQIuDpsprSXDt251xvPUR3_vLF86sRbldFnvz_MxVrO3ndp3qQA4VnqZBQIDJwVql8v_JROTvrUkJF0y-7zJZtzdkp_FPYpYyaCXHmtaaSXWZYmONMo48UrXDQjwxl98A6l6nIX24ZTpmsuzVNN64Szy", f:"Vídeo", det:"2 compras · 15 visitas · R$ 8,37"},
+  {n:"03 Nov", img:"https://www.facebook.com/ads/image/?d=AQLoQ16MP6_Kk0PTO12c95GQo6JwieSzVsDkHqVG-4Q6FgvRYMEWpVbu22jScQH6zcEp80SVmB_3QXQx6HlQyhvy_4olWd3XGxcvnSQw8HnNU1ExuGBF0xf387_h_h9ANENwxN68lqvb8yXXanRPPgSz", f:"Vídeo", det:"1 compra · 1 visita · R$ 8,32"}
 ];
 
 /* ===== Utilidades ===== */
@@ -305,10 +281,10 @@ function bindTip(el, html){
 const totV = VENDAS.reduce((a,v)=>a+v.vendas,0), totR = VENDAS.reduce((a,v)=>a+v.receita,0);
 document.getElementById("kpis").innerHTML = [
   {l:"Investimento", v:brl(RESUMO.investimento), n:"Total da semana", hero:true},
-  {l:"Investido em novembro", v:brl(RESUMO.mes), n:"Somatória do mês até 29/11", hero:true},
-  {l:"Vendas na Hotmart", v:totV, n:`${brl(totR)} de receita líquida`, hero:true},
-  {l:"E-book de marmitas", v:9, n:`${brl(133.69/9)} por venda`},
-  {l:"Start 25", v:2, n:`${brl(70.09/2)} por venda`}
+  {l:"Vendas pelo tráfego", v:12, n:"E-book com UTM de tráfego", hero:true},
+  {l:"Vendas na Hotmart", v:totV, n:`${brl(totR)} de receita líquida`},
+  {l:"Custo por venda (tráfego)", v:brl(133.90/12), n:"E-book de marmitas"},
+  {l:"Investido em dezembro", v:brl(RESUMO.dez), n:"Até 13/12"}
 ].map(k=>`<div class="kpi${k.hero?" hero":""}"><div class="lbl">${k.l}</div><div class="val">${k.v}</div><div class="note">${k.n}</div></div>`).join("");
 
 /* ===== Distribuição ===== */
@@ -321,17 +297,17 @@ GRUPOS.forEach(g=>{
   legend.insertAdjacentHTML("beforeend", `<div class="sl"><i style="background:${g.cor}"></i><div><div class="t">${g.nome}</div><div class="v">${brl(g.valor)}</div><div class="p">${dec(pct,0)}% · ${g.info}</div></div></div>`);
 });
 
-/* ===== Vendas por produto ===== */
+/* ===== Vendas ===== */
 document.getElementById("tbl-vendas").innerHTML =
-  `<thead><tr><th>Produto</th><th>Vendas</th><th>Receita líquida</th><th>Anúncio ativo</th></tr></thead><tbody>` +
-  VENDAS.map(v=>`<tr><td>${v.produto}</td><td>${v.vendas}</td><td>${brl(v.receita)}</td><td>${v.anuncio}</td></tr>`).join("") +
+  `<thead><tr><th>Produto</th><th>Vendas</th><th>Receita líquida</th><th>Origem (UTM)</th></tr></thead><tbody>` +
+  VENDAS.map(v=>`<tr><td>${v.produto}</td><td>${v.vendas}</td><td>${brl(v.receita)}</td><td>${v.origem}</td></tr>`).join("") +
   `<tr class="total"><td>Total</td><td>${totV}</td><td>${brl(totR)}</td><td></td></tr></tbody>`;
 
-/* ===== Funis ===== */
+/* ===== Funil ===== */
 function desenhaFunil(alvo, F){
   const f = F.funil, inv = F.investimento;
-  const et = [["alcance","Pessoas alcançadas"],["cliques","Cliques no link"],["pagina","Visitas à página"],["final",F.final]];
-  const sing = {cliques:"clique", pagina:"visita", final:F.sing};
+  const et = [["alcance","Pessoas alcançadas"],["cliques","Cliques no link"],["pagina","Visitas à página"],["final","Vendas pelo tráfego"]];
+  const sing = {cliques:"clique", pagina:"visita", final:"venda"};
   const larg = [100,80,60,42];
   et.forEach(([k,label],i)=>{
     if(i>0){
@@ -344,39 +320,41 @@ function desenhaFunil(alvo, F){
     bindTip(d.firstChild, `<b>${label}</b><br>${num(f[k])}<br>${brl(inv/f[k])} cada`);
   });
 }
-document.getElementById("funis").innerHTML = FUNIS.map((F,i)=>`<article class="proj" style="--c:${F.cor}">
+const F = EBOOK;
+document.getElementById("funil-ebook").innerHTML = `<article class="proj" style="--c:${F.cor}">
   <span class="tag">${F.tag}</span><h3>${F.nome}</h3><p class="desc">${F.desc}</p>
-  <div class="nums">${F.nums(F.funil).map(([l,v])=>`<div class="num"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("")}</div>
-  <div class="funil" data-i="${i}"></div></article>`).join("");
-document.querySelectorAll("#funis .funil").forEach(el=>desenhaFunil(el, FUNIS[el.dataset.i]));
+  <div class="nums">
+    <div class="num"><div class="l">Investimento</div><div class="v">${brl(133.90)}</div></div>
+    <div class="num"><div class="l">Vendas pelo tráfego</div><div class="v">12</div></div>
+    <div class="num"><div class="l">Custo por venda</div><div class="v">${brl(133.90/12)}</div></div>
+    <div class="num"><div class="l">CPM</div><div class="v">${brl(11.61)}</div></div>
+    <div class="num"><div class="l">Receita do tráfego</div><div class="v">${brl(316.68)}</div></div>
+    <div class="num"><div class="l">Retorno</div><div class="v pos">${dec(316.68/133.90,2)}x</div></div>
+  </div>
+  <div class="funil"></div></article>`;
+desenhaFunil(document.querySelector("#funil-ebook .funil"), F);
 
-/* ===== Comparações ===== */
-function compara(id, A, B, cor, linhas){
-  document.getElementById(id).innerHTML = linhas.map(([lb,fn,fmt,maiorMelhor,dica])=>{
-    const va = fn(A), vb = fn(B), max = Math.max(va,vb) || 1;
-    let varTxt = "";
-    if(va){ const d = (vb-va)/va*100, bom = maiorMelhor===null ? null : (maiorMelhor ? d>=0 : d<=0);
-      varTxt = `<span class="var ${bom===null?"":(bom?"up":"down")}">${d>=0?"+":""}${dec(d,0)}%</span>`; }
-    return `<div class="cr"><div class="lb"><b>${lb}${varTxt}</b>${dica||""}</div>
+/* ===== Comparação ===== */
+(function(){
+  const A = COMP.anterior, B = COMP.atual;
+  const LIN = [
+    ["Investimento", a=>a.investimento, brl, null],
+    ["Vendas pelo tráfego", a=>a.vendas, num, true],
+    ["Custo por venda", a=>a.investimento/a.vendas, brl, false, "Quanto menor, melhor"]
+  ];
+  document.getElementById("cmp-ebook").innerHTML = LIN.map(([lb,fn,fmt,mm,dica])=>{
+    const va = fn(A), vb = fn(B), max = Math.max(va,vb);
+    const d = (vb-va)/va*100, bom = mm===null ? null : (mm ? d>=0 : d<=0);
+    return `<div class="cr"><div class="lb"><b>${lb}<span class="var ${bom===null?"":(bom?"up":"down")}">${d>=0?"+":""}${dec(d,0)}%</span></b>${dica||""}</div>
       <div class="pair">
         <div class="br"><div class="t"><div style="width:${va/max*100}%;background:var(--c-prev)"></div></div><span>${fmt(va)}</span></div>
-        <div class="br"><div class="t"><div style="width:${vb/max*100}%;background:${cor}"></div></div><span>${fmt(vb)}</span></div>
+        <div class="br"><div class="t"><div style="width:${vb/max*100}%;background:var(--c-seg)"></div></div><span>${fmt(vb)}</span></div>
       </div></div>`;
   }).join("");
-}
-const LIN = [
-  ["Investimento", a=>a.investimento, brl, null],
-  ["Vendas", a=>a.vendas, num, true],
-  ["Custo por venda", a=>a.investimento/a.vendas, brl, false, "Quanto menor, melhor"]
-];
-compara("cmp-ebook", COMP.ebook.anterior, COMP.ebook.atual, "var(--c-seg)", LIN);
-compara("cmp-start", COMP.start.anterior, COMP.start.atual, "var(--c-start)", LIN);
+})();
 
-/* ===== Melhores criativos ===== */
-document.getElementById("tops").innerHTML = TOPS.map(t=>`<article class="proj" style="--c:${t.cor}">
-  <span class="tag">${t.sub}</span><h3 style="margin-bottom:14px">${t.titulo}</h3>
-  <ol class="cri">${t.itens.map((c,i)=>`<li><span class="rank">${i+1}º</span>${c.img?`<img class="th" src="${c.img}" alt="${c.n}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'th th-vazio'}))">`:""}<span class="nm">${c.n}<span class="det">${c.det}</span></span><span class="fmt">${c.f}</span></li>`).join("")}</ol>
-</article>`).join("");
+/* ===== Criativos ===== */
+document.getElementById("tops").innerHTML = TOPS.map((c,i)=>`<li><span class="rank">${i+1}º</span><img class="th" src="${c.img}" alt="${c.n}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'th th-vazio'}))"><span class="nm">${c.n}<span class="det">${c.det}</span></span><span class="fmt">${c.f}</span></li>`).join("");
 </script>
 </body>
 </html>
