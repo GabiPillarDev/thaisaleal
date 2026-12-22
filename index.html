@@ -223,8 +223,8 @@ footer{color:var(--muted);font-size:12px;margin-top:32px}
     </div>
     <div class="ins good">
       <div class="k">✓ Comunidade Leal</div>
-      <h4>1 venda de R$ 454,25 e 31 checkouts</h4>
-      <p>A campanha levou 146 pessoas à página, gerou 31 checkouts e 8 cadastros. A venda da semana chegou sem UTM, então não dá para confirmar se veio do anúncio. Se veio, pagou a campanha 1,5 vez.</p>
+      <h4>2 vendas e 31 checkouts</h4>
+      <p>A campanha levou 146 pessoas à página, gerou 31 checkouts e 8 cadastros. As 2 vendas, de R$ 454,25 cada, chegaram sem UTM, então não dá para confirmar se vieram do anúncio. Se vieram, pagaram a campanha 3 vezes.</p>
     </div>
     <div class="ins bad">
       <div class="k">✕ Start 25</div>
@@ -242,17 +242,17 @@ footer{color:var(--muted);font-size:12px;margin-top:32px}
     </div>
     <div class="ins">
       <div class="k">Comunidade Leal</div>
-      <h4>31 checkouts para 1 venda</h4>
+      <h4>31 checkouts para 2 vendas</h4>
       <p>Muita gente chega a iniciar a compra. Uma recuperação de carrinho pelo WhatsApp pode trazer parte dessas vendas.</p>
     </div>
     <div class="ins">
       <div class="k">Rastreamento</div>
       <h4>Comunidade Leal ainda sem UTM</h4>
-      <p>A venda da Comunidade Leal saiu sem origem de novo. O gerenciador marcou 1 compra nessa campanha, mas com o valor do e-book. Colocar a UTM no botão da página resolve essa dúvida.</p>
+      <p>As vendas da Comunidade Leal saíram sem origem de novo. O gerenciador marcou 1 compra nessa campanha, mas com o valor do e-book. Colocar a UTM no botão da página resolve essa dúvida.</p>
     </div>
   </div>
 
-  <footer>Fonte: Gerenciador de Anúncios Meta e Hotmart, de 14 a 20 de dezembro. Origem das vendas pelo campo Origem de Checkout da Hotmart. "Página da Hotmart" reúne vendas pela vitrine e pela página do produto na Hotmart. Investimento de dezembro até 20/12.</footer>
+  <footer>Fonte: Gerenciador de Anúncios Meta e Hotmart, de 14 a 20 de dezembro. Origem das vendas pelo campo Origem de Checkout da Hotmart. "Página da Hotmart" reúne vendas pela vitrine e pela página do produto na Hotmart. Na Comunidade Leal, considera também a venda de 22/12, que entrou logo após o período. Investimento de dezembro até 20/12.</footer>
 </main>
 
 <div id="tip"></div>
@@ -262,14 +262,14 @@ footer{color:var(--muted);font-size:12px;margin-top:32px}
 const RESUMO = { investimento:506.83, dez:1086.71 };
 
 const GRUPOS = [
-  {nome:"Comunidade Leal", valor:301.06, cor:"var(--c-cl)", info:"1 venda sem UTM · 31 checkouts"},
+  {nome:"Comunidade Leal", valor:301.06, cor:"var(--c-cl)", info:"2 vendas sem UTM · 31 checkouts"},
   {nome:"E-book de marmitas", valor:134.09, cor:"var(--c-seg)", info:"7 vendas pelo tráfego"},
   {nome:"Start 25", valor:71.68, cor:"var(--c-start)", info:"0 vendas · pausada"}
 ];
 
 const VENDAS = [
   {produto:"40 cardápios de marmitas saudáveis", vendas:8, receita:211.12, origem:"7 tráfego · 1 site"},
-  {produto:"Comunidade Leal", vendas:1, receita:454.25, origem:"Sem UTM"},
+  {produto:"Comunidade Leal", vendas:2, receita:908.50, origem:"Sem UTM · 18/12 e 22/12"},
   {produto:"Cafés da manhã e lanches", vendas:2, receita:34.46, origem:"1 site · 1 vitrine da Hotmart"},
   {produto:"35 receitas saudáveis, gostosas e fáceis", vendas:1, receita:17.23, origem:"Site · junto com o e-book"},
   {produto:"Combo: 2 e-books pelo preço de 1", vendas:1, receita:26.39, origem:"Página do produto na Hotmart"},
@@ -277,7 +277,7 @@ const VENDAS = [
 ];
 
 const ORIGEM = [
-  {o:"Sem UTM", v:1, r:454.25, cor:"var(--c-prev)"},
+  {o:"Sem UTM", v:2, r:908.50, cor:"var(--c-prev)"},
   {o:"Tráfego", v:7, r:184.73, cor:"var(--c-seg)"},
   {o:"Site", v:3, r:60.85, cor:"var(--c-cl)"},
   {o:"Página da Hotmart", v:2, r:43.62, cor:"var(--c-cl)"}
@@ -291,7 +291,7 @@ const FUNIS = [
   { nome:"Comunidade Leal", tag:"Produto", cor:"var(--c-cl)", desc:"Campanha Hierarquia, público quente.",
     investimento:301.06, final:"Checkouts", sing:"checkout",
     funil:{ alcance:7943, cliques:189, pagina:146, final:31 },
-    nums:[["Investimento",brl(301.06)],["Vendas na Hotmart","1"],["Receita","R$ 454,25"],["CPM",brl(16.39)],["Cadastros","8"],["Frequência","2,31"]] },
+    nums:[["Investimento",brl(301.06)],["Vendas na Hotmart","2"],["Receita","R$ 908,50"],["CPM",brl(16.39)],["Cadastros","8"],["Frequência","2,31"]] },
   { nome:"Start 25", tag:"Produto", cor:"var(--c-start)", desc:"Campanha Teste. Pausada.",
     investimento:71.68, final:"Checkouts", sing:"checkout",
     funil:{ alcance:1725, cliques:39, pagina:28, final:3 },
@@ -338,7 +338,7 @@ document.getElementById("kpis").innerHTML = [
   {l:"Investimento", v:brl(RESUMO.investimento), n:"Total da semana", hero:true},
   {l:"Vendas na Hotmart", v:totV, n:`${brl(totR)} de receita líquida`, hero:true},
   {l:"Vendas pelo tráfego", v:7, n:"E-book com UTM de tráfego"},
-  {l:"Comunidade Leal", v:1, n:"Venda de R$ 454,25"},
+  {l:"Comunidade Leal", v:2, n:"R$ 908,50 de receita líquida"},
   {l:"Investido em dezembro", v:brl(RESUMO.dez), n:"Até 20/12"}
 ].map(k=>`<div class="kpi${k.hero?" hero":""}"><div class="lbl">${k.l}</div><div class="val">${k.v}</div><div class="note">${k.n}</div></div>`).join("");
 
